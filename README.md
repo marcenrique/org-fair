@@ -1,6 +1,6 @@
 # Unit 7 CICT Org Fair
 
-**Live site** — Add the confirmed GitHub Pages URL here once the first deployment succeeds.
+**Live site** [CICT Org Fair](https://marcenrique.github.io/org-fair/)
 
 ## Unit 8 release
 
