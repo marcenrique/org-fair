@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Beetlejuice",
+    "kind": "movie",
+    "externalId": "tt0094721",
+    "note": "I recommend this for its offbeat humor, practical effects, and an afterlife that feels like a very strange waiting room. It is a good pick for a spooky movie night with friends."
+  },
+  {
+    "title": "Interstellar",
+    "kind": "movie",
+    "externalId": "tt0816692",
+    "note": "I recommend this for the way it connects the science of time and space to a father and daughter’s relationship. The scenes where time passes at different speeds make the stakes feel personal."
+  },
+  {
+    "title": "Pride and Prejudice",
+    "kind": "book",
+    "externalId": "OL66554W",
+    "note": "I recommend this for the witty conversations and the way Elizabeth and Darcy rethink their first impressions. The family scenes are as entertaining as the romance."
+  },
+  {
+    "title": "The Hobbit",
+    "kind": "book",
+    "externalId": "OL27482W",
+    "note": "I recommend The Hobbit for its humor, its riddles, and the way Bilbo grows into his courage. The adventure is easy to follow even if you’re new to Tolkien."
+  }
+]

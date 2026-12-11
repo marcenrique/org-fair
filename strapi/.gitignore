@@ -1,0 +1,10 @@
+.env
+.tmp/
+.cache/
+.strapi/
+build/
+dist/
+node_modules/
+*.log
+.strapi-updater.json
+types/generated/

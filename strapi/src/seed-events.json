@@ -1,0 +1,75 @@
+[
+  {
+    "title": "Hour of Code",
+    "orgId": "csc",
+    "startsAt": "2026-11-08T05:00:00.000Z",
+    "venue": "WVSU Gym",
+    "description": "Write your first program with help from CSC volunteers.",
+    "cancelled": false
+  },
+  {
+    "title": "Flutter Workshop",
+    "orgId": "itso",
+    "startsAt": "2026-11-08T06:00:00.000Z",
+    "venue": "CICT AVR",
+    "description": "Bring a laptop with Flutter installed.",
+    "cancelled": false
+  },
+  {
+    "title": "Photo Walk",
+    "orgId": "pixel",
+    "startsAt": "2026-11-08T07:00:00.000Z",
+    "venue": "Calle Real",
+    "description": "Cancelled due to heavy rain.",
+    "cancelled": true
+  },
+  {
+    "title": "Line Follower Build",
+    "orgId": "robotics",
+    "startsAt": "2026-11-08T08:00:00.000Z",
+    "venue": "Lab 4",
+    "description": "Build and test a robot that follows a marked line.",
+    "cancelled": false
+  },
+  {
+    "title": "Algorithms Study Jam",
+    "orgId": "csc",
+    "startsAt": "2026-11-09T01:00:00.000Z",
+    "venue": "Library",
+    "description": "Practice search and sorting problems in pairs.",
+    "cancelled": false
+  },
+  {
+    "title": "UI Design Clinic",
+    "orgId": "pixel",
+    "startsAt": "2026-11-09T02:00:00.000Z",
+    "venue": "CICT Lab 1",
+    "description": "Bring a wireframe for peer feedback.",
+    "cancelled": false
+  },
+  {
+    "title": "Campus Tech Quiz",
+    "orgId": "itso",
+    "startsAt": "2026-11-09T05:00:00.000Z",
+    "venue": "CICT AVR",
+    "description": "Teams answer questions about computing and campus technology.",
+    "cancelled": false
+  },
+  {
+    "title": "Robot Maze Demo",
+    "orgId": "robotics",
+    "startsAt": "2026-11-09T07:00:00.000Z",
+    "venue": "Lab 4",
+    "description": "Watch a sensor-guided robot navigate a maze.",
+    "cancelled": false
+  },
+  {
+    "title": "Robotics Open House",
+    "orgId": "robotics",
+    "startsAt": "2026-11-10T01:00:00.000Z",
+    "venue": "Lab 4",
+    "description": "Tentative session pending room confirmation.",
+    "cancelled": false,
+    "draft": true
+  }
+]

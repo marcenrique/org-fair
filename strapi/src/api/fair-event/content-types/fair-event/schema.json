@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "fair_events",
+  "info": {
+    "singularName": "fair-event",
+    "pluralName": "fair-events",
+    "displayName": "Fair Event"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "orgId": {
+      "type": "string",
+      "required": true
+    },
+    "startsAt": {
+      "type": "datetime",
+      "required": true
+    },
+    "venue": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "cancelled": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}
