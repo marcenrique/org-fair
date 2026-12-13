@@ -30,7 +30,7 @@ try {
 
   const documents = [
     ...events.map((event) => ({
-      _id: `strapi.fair-event.${event.documentId}`,
+      _id: `strapi-fair-event-${event.documentId}`,
       _type: 'fairEvent',
       title: event.title,
       orgId: event.orgId,
@@ -45,7 +45,7 @@ try {
       },
     })),
     ...picks.map((pick) => ({
-      _id: `strapi.pick.${pick.documentId}`,
+      _id: `strapi-pick-${pick.documentId}`,
       _type: 'pick',
       title: pick.title,
       kind: pick.kind,
@@ -58,6 +58,10 @@ try {
       },
     })),
   ];
+  const dottedDocument = documents.find(({_id}) => _id.includes('.'));
+  if (dottedDocument) {
+    throw new Error(`Sanity document IDs must not contain periods: ${dottedDocument._id}`);
+  }
 
   fs.mkdirSync(path.dirname(extractedPath), {recursive: true});
   fs.mkdirSync(path.dirname(transformedPath), {recursive: true});

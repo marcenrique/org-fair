@@ -30,7 +30,7 @@ class SanityEventSource implements EventSource {
   @override
   Future<List<FairEvent>> fetchEvents() async {
     final uri = Uri.https(
-      '$projectId.apicdn.sanity.io',
+      '$projectId.api.sanity.io',
       '/v2025-02-19/data/query/$dataset',
       {'query': query},
     );

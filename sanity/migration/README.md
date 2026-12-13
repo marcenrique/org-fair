@@ -6,10 +6,10 @@ The local Strapi 5 SQLite database currently contains eight published `fair-even
 
 | Strapi type | Sanity type | Mapping |
 | --- | --- | --- |
-| `fair-event` | `fairEvent` | `document_id` becomes a stable Sanity `_id`; event fields keep their names; `starts_at` becomes ISO datetime; source identifiers go in `migration`. |
-| `pick` | `pick` | `document_id` becomes a stable Sanity `_id`; scalar fields keep their meaning; source identifiers go in `migration`. |
+| `fair-event` | `fairEvent` | `document_id` becomes part of a stable, dot-free Sanity `_id`; event fields keep their names; `starts_at` becomes ISO datetime; source identifiers go in `migration`. |
+| `pick` | `pick` | `document_id` becomes part of a stable, dot-free Sanity `_id`; scalar fields keep their meaning; source identifiers go in `migration`. |
 
-Only published records are exported. The unpublished event draft is intentionally excluded. This snapshot is from the local SQLite database; it cannot prove whether a separately hosted Strapi database has diverged.
+Only published records are exported. The unpublished event draft is intentionally excluded. IDs must not contain periods: Sanity excludes dotted IDs from unauthenticated public dataset reads. This snapshot is from the local SQLite database; it cannot prove whether a separately hosted Strapi database has diverged.
 
 ## Extract and transform
 
@@ -31,7 +31,7 @@ npm install
 npx sanity datasets import migration/transformed/strapi-import.ndjson production --project 1hz4pu36 --replace
 ```
 
-The import is intentionally not run by the exporter. It writes to the shared Sanity dataset. `--replace` makes reruns converge for these stable document IDs; it does not delete other dataset documents.
+The import is intentionally not run by the exporter. It writes to the shared Sanity dataset. `--replace` makes reruns converge for these stable document IDs; it does not delete other dataset documents. If IDs change, remove the old documents explicitly after verifying the newly imported documents are readable.
 
 ## Validation and cutover
 
