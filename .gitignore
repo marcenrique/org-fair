@@ -50,6 +50,10 @@ app.*.map.json
 
 /release-defines.json
 /android/key.properties
+sanity/node_modules/
+sanity/dist/
+sanity/migration/extracted/
+sanity/migration/transformed/
 *.jks
 *.keystore
 

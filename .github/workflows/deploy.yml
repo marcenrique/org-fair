@@ -3,7 +3,7 @@
 #
 # Setup (once): Settings > Pages > Source: GitHub Actions.
 # Settings > Secrets and variables > Actions:
-#   Variables: CMS, CMS_URL, CMS_SPACE, CMS_PROJECT, CMS_DATASET
+#   Variables: CMS, CMS_PROJECT, CMS_DATASET (and CMS_SPACE for Contentful)
 #   Secrets:   CMS_TOKEN (only if your CMS needs one; read-only!)
 name: Deploy to GitHub Pages
 
@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   build:
-    if: ${{ vars.CMS_URL != '' }}
+    if: ${{ vars.CMS != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

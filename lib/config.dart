@@ -7,11 +7,11 @@
 //                           --dart-define=CMS_SPACE=your-space-id
 //                           --dart-define=CMS_TOKEN=your-delivery-token
 //   Sanity:     flutter run --dart-define=CMS=sanity
-//                           --dart-define=CMS_PROJECT=your-project-id
+//                           --dart-define=CMS_PROJECT=1hz4pu36
 //                           (add --dart-define=CMS_DATASET=... if not production)
 //
 // Tip: put the values in a file such as cms.json (and add it to .gitignore):
-//   { "CMS": "strapi", "CMS_URL": "http://localhost:1337" }
+//   { "CMS": "sanity", "CMS_PROJECT": "1hz4pu36", "CMS_DATASET": "production" }
 // then run: flutter run --dart-define-from-file=cms.json
 import 'package:http/http.dart' as http;
 

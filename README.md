@@ -1,35 +1,50 @@
-# Unit 7 CICT Org Fair
+# CICT Org Fair
 
 **Live site** [CICT Org Fair](https://marcenrique.github.io/org-fair/)
 
-## Unit 8 release
+The Flutter app now reads events from Sanity. The Sanity Studio and content schemas live in `sanity/`; the Strapi project remains in `strapi/` as the source for the one-time content migration until cutover is verified.
 
-This project contains the CICT Org Fair Flutter app and the shared Strapi project under `strapi/`. The About screen displays 1.1.0 (build 2) from the platform package metadata.
+## Sanity project
 
-1. Push this project to a public repository you own. Use GitHub Actions as the Pages source. Deploy the `strapi` subdirectory to Strapi Cloud using PostgreSQL and the environment values supplied by the hosting project. Check that `/api/fair-events` and `/api/picks` return published records. The bootstrap loads the Unit 7 seed content on a fresh database. Use Strapi Transfer if your local database contains changes that need to carry over.
-2. Set `CORS_ORIGINS` on the Strapi host to the Pages origin, such as `https://YOUR-OWNER.github.io`, without the repository path. Set `CMS=strapi` and `CMS_URL` to the full HTTPS CMS origin in GitHub Actions repository variables. The bundled public list routes work without `CMS_TOKEN`.
-3. Copy `cms.example.json` to `cms.json` for local builds and switch the address to the hosted HTTPS URL for phone testing. Check it with `git check-ignore -v cms.json`.
-4. To sign Android, create the upload keystore outside the repository and add a local `android/key.properties` with `storeFile`, `storePassword`, `keyAlias`, and `keyPassword`. Escape backslashes or use forward slashes in the Windows path. Run `flutter build apk --release --dart-define-from-file=cms.json` and install `build/app/outputs/flutter-apk/app-release.apk`. Capture the keystore alias or public certificate fingerprint with passwords concealed.
-5. For the CI evidence, use a branch and change only the widget label from `Cancelled` to `Canceled`. Capture the red PR check and failure, restore `Cancelled`, capture the green check, then merge and verify Pages deploys. For the CMS evidence, capture the published app before and after publishing a cancellation and a separate venue change.
+- Project ID: `1hz4pu36`
+- Dataset: `production`
+- Studio schemas: `fairEvent` and `pick`
+- The app queries published `fairEvent` documents through Sanity's CDN API. Use a public dataset so the app needs no embedded token.
 
-Flutter reads fair events from a local Strapi 5 instance. The event collection contains eight published events across CSC, ITSO, Robotics and Pixel, plus one unpublished draft. Photo Walk is marked cancelled. Hour of Code takes place at WVSU Gym.
+Sanity allows `http://localhost:3333` for local Studio development by default. For browser builds of the Flutter app, add the exact local origin printed by `flutter run` and the Pages origin under **Sanity Manage → API → CORS origins**, with credentials disabled:
 
-## Start Strapi
+- `http://localhost:<Flutter development port>` for local Flutter web
+- `https://marcenrique.github.io` for the deployed Pages site
 
-Use Node.js 24 LTS and npm. In the project folder, run:
+Sanity CORS changes affect the shared project and are not applied by this repository. Add only the origins you use.
+
+## Run the Studio
+
+Use Node.js 22.21 or later and npm:
 
 ```powershell
-cd strapi
-npm ci
-node setup-env.cjs
-npm run develop
+cd sanity
+npm install
+npm run dev
 ```
 
-Open `http://127.0.0.1:1337/admin` and create a local admin account when prompted. Under **Content Manager → Fair Event**, you can edit and publish entries. The first start seeds the demo records into SQLite. Later starts preserve your edits. The public route is `http://127.0.0.1:1337/api/fair-events` and returns published entries. In the course demo the server binds to the local machine.
+The Studio opens at `http://localhost:3333`. Sign in with an account that has access to project `1hz4pu36`.
 
-## Start Flutter
+## Migrate published Strapi content
 
-Open a second terminal in the project folder and run:
+The local Strapi SQLite source currently has eight published events, four published picks, and one unpublished event. The migration includes the published records only. It does not use any admin, API-token, or user tables.
+
+From the repository root, extract and transform the local database:
+
+```powershell
+node strapi/scripts/export-to-sanity.cjs
+```
+
+Review the inventory and import mapping in [sanity/migration/README.md](sanity/migration/README.md). The generated snapshot and import file are gitignored. The import command is documented there and must be run from `sanity/` after signing in to Sanity CLI. It writes to the shared `production` dataset, so review the generated documents before running it.
+
+## Run the Flutter app
+
+The example config already targets project `1hz4pu36` and dataset `production`:
 
 ```powershell
 flutter pub get
@@ -37,14 +52,20 @@ Copy-Item cms.example.json cms.json
 flutter run -d chrome --dart-define-from-file=cms.json
 ```
 
-Open **What's On** for the events feed. Run `flutter run -d chrome` without the define file to use the built-in records. Leave `cms.json` and the Strapi `.env` out of Git.
+Open **What's On** to see the Sanity event feed. Running `flutter run -d chrome` without the config uses the built-in sample events. `cms.json` is ignored by Git.
 
-## Verify
+For GitHub Pages deployment, set repository variables `CMS=sanity`, `CMS_PROJECT=1hz4pu36`, and `CMS_DATASET=production`. The workflow builds the Flutter app when `CMS` is set. No CMS token is needed for a public dataset.
+
+## Android release
+
+Create the signing keystore outside the repository and add a local `android/key.properties` with `storeFile`, `storePassword`, `keyAlias`, and `keyPassword`. Run:
 
 ```powershell
-flutter test test/events_test.dart test/strapi_source_test.dart
-flutter test
+flutter build apk --release --dart-define-from-file=cms.json
 ```
 
-With the live feed loaded, stop Strapi and tap **Refresh**. The last successful response stays visible with the offline banner. Restart Strapi and tap **Retry**. The app keeps the saved copy in memory for the current session.
+The APK is at `build/app/outputs/flutter-apk/app-release.apk`.
 
+## Strapi source
+
+The `strapi/` folder is retained for reproducible export and rollback until Sanity content counts, representative documents, browser access, and Pages deployment are confirmed. Its local SQLite database and `.env` are ignored by Git.
