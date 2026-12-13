@@ -54,7 +54,7 @@ flutter run -d chrome --dart-define-from-file=cms.json
 
 Open **What's On** to see the Sanity event feed. Running `flutter run -d chrome` without the config uses the built-in sample events. `cms.json` is ignored by Git.
 
-For GitHub Pages deployment, set repository variables `CMS=sanity`, `CMS_PROJECT=1hz4pu36`, and `CMS_DATASET=production`. The workflow builds the Flutter app when `CMS` is set. No CMS token is needed for a public dataset.
+GitHub Pages builds use the public Sanity `production` dataset in project `1hz4pu36`; no CMS token or repository variables are required.
 
 ## Android release
 

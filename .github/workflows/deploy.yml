@@ -2,9 +2,7 @@
 # and published to GitHub Pages, with no manual step.
 #
 # Setup (once): Settings > Pages > Source: GitHub Actions.
-# Settings > Secrets and variables > Actions:
-#   Variables: CMS, CMS_PROJECT, CMS_DATASET (and CMS_SPACE for Contentful)
-#   Secrets:   CMS_TOKEN (only if your CMS needs one; read-only!)
+# This public app reads the Sanity production dataset without a token.
 name: Deploy to GitHub Pages
 
 on:
@@ -24,7 +22,6 @@ concurrency:
 
 jobs:
   build:
-    if: ${{ vars.CMS != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -36,22 +33,12 @@ jobs:
       # A failing test stops the job here: nothing is deployed.
       - run: flutter test
       - name: Build the web app
-        env:
-          CMS: ${{ vars.CMS }}
-          CMS_URL: ${{ vars.CMS_URL }}
-          CMS_SPACE: ${{ vars.CMS_SPACE }}
-          CMS_PROJECT: ${{ vars.CMS_PROJECT }}
-          CMS_DATASET: ${{ vars.CMS_DATASET || 'production' }}
-          CMS_TOKEN: ${{ secrets.CMS_TOKEN }}
         run: >-
           flutter build web --release
           --base-href "/${{ github.event.repository.name }}/"
-          "--dart-define=CMS=$CMS"
-          "--dart-define=CMS_URL=$CMS_URL"
-          "--dart-define=CMS_SPACE=$CMS_SPACE"
-          "--dart-define=CMS_PROJECT=$CMS_PROJECT"
-          "--dart-define=CMS_DATASET=$CMS_DATASET"
-          "--dart-define=CMS_TOKEN=$CMS_TOKEN"
+          "--dart-define=CMS=sanity"
+          "--dart-define=CMS_PROJECT=1hz4pu36"
+          "--dart-define=CMS_DATASET=production"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web
